@@ -4,25 +4,25 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Emre Deveci Hair Designer</title>
-<meta name="claude:search" content="Bir erkek kuaförü için demo web sitesi ve online randevu sistemi. Müşteri usta, hizmet, gün ve saat seçerek randevu talebi bırakır; salon sahibi yönetim panelinden talepleri onaylar veya reddeder. Bordo ve krem tonlarında, berber koltuğu çizimli bir salon sitesi.">
+<meta name="claude:search" content="Nevşehir'de bir erkek kuaförü için koyu renkli berber sitesi ve online randevu sistemi. Müşteri usta, hizmet, gün ve saat seçerek randevu talebi bırakır; salon sahibi yönetim panelinden talepleri onaylar. Siyah zemin, kalın büyük başlıklar ve tam ekran fotoğraflar.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE: kendinden emin, sıcak bir erkek kuaförü; kısa ve net.
-   IDEA: salonun kartvizit + randevu defteri; panel bir ajanda sayfası gibi.
-   PICTURE: aynanın önünde berber koltuğu, bakır lamba ışığı.
-   COLOUR/TYPE: bordo zemin bantları, krem kağıt, bakır vurgu; DM Serif Display + Manrope.
-   LAYOUT: tek sayfa site; #randevu ve #panel aynı sayfada sekme olarak. */
-:root{color-scheme:light dark;--bg:light-dark(#f6f0e7,#16100f);--card:light-dark(#fffaf3,#211817);--ink:light-dark(#1f1614,#f3e9de);--mute:light-dark(#6d5d56,#b9a89d);--line:light-dark(#e3d6c6,#3a2c29);--bord:light-dark(#5b1d24,#3d1418);--bordInk:#f6ece2;--cu:light-dark(#b45a2c,#e08a58);--ok:light-dark(#2f6b3f,#7fc792);--no:light-dark(#a3302a,#ef8a80)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* VOICE: kısa, iddialı, mahalle berberi samimiyeti.
+   IDEA: duvardaki berber tabelası + randevu defteri.
+   PICTURE: tam ekran salon fotoğrafı, üstünde kalın isim.
+   COLOUR/TYPE: kömür siyahı, kirli beyaz, tek vurgu berber kırmızısı; Oswald + Inter.
+   LAYOUT: tek sayfa; #randevu ve #panel aynı sayfada. */
+:root{color-scheme:dark;--bg:#0f0f0f;--card:#181818;--ink:#f1ede6;--mute:#9b958c;--line:#2b2b2b;--bord:#0f0f0f;--bordInk:#f1ede6;--cu:#c8202f;--ok:#3fae68;--no:#e0564f}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1.05;margin:0 0 .4em;text-wrap:balance}
-h2{font-size:clamp(30px,4vw,44px)}
-.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;border:0;font:700 16px Manrope,sans-serif;cursor:pointer;text-decoration:none;background:var(--cu);color:#fff}
-.btn.ghost{background:transparent;color:inherit;border:1.5px solid currentColor}.btn:focus-visible,button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--cu);outline-offset:2px}
-.small{font-size:13px;color:var(--mute)}.tag{display:inline-block;font-size:13px;padding:2px 10px;border-radius:999px;background:var(--line)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Oswald,Impact,sans-serif;font-weight:700;line-height:1;margin:0 0 .4em;text-transform:uppercase;letter-spacing:.01em}
+h2{font-size:clamp(34px,5vw,56px)}
+.band{padding:clamp(40px,6vw,96px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border:0;border-radius:2px;font:600 16px Oswald,sans-serif;text-transform:uppercase;letter-spacing:.04em;cursor:pointer;text-decoration:none;background:var(--cu);color:#fff}
+.btn.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.btn:focus-visible,button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--cu);outline-offset:2px}
+.small{font-size:13px;color:var(--mute)}
 html{scroll-padding-top:72px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -30,158 +30,122 @@ html{scroll-padding-top:72px}
 <body>
 
 <style>
-.demo{background:var(--cu);color:#fff;text-align:center;font-size:13px;padding:6px 12px}
-header{position:sticky;top:0;z-index:5;background:var(--bord);color:var(--bordInk)}
-header .wrap{display:flex;align-items:center;gap:16px;padding:10px max(5vw,16px);flex-wrap:wrap}
-.logo{font-family:"DM Serif Display",serif;font-size:22px;color:inherit;text-decoration:none;margin-right:auto;line-height:1.1}
-.logo small{display:block;font:600 13px Manrope,sans-serif;opacity:.75}
-nav{display:flex;gap:4px;flex-wrap:wrap}
-nav a{color:inherit;text-decoration:none;padding:8px 12px;border-radius:999px;font-weight:600;font-size:15px}
-nav a:hover,nav a.on{background:rgba(255,255,255,.14)}
+header{position:sticky;top:0;z-index:5;background:rgba(15,15,15,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:16px;padding:12px max(5vw,16px);flex-wrap:wrap}
+.logo{font:700 22px Oswald,sans-serif;text-transform:uppercase;color:inherit;text-decoration:none;margin-right:auto;line-height:1}
+.logo small{display:block;font:500 12px Inter,sans-serif;letter-spacing:.2em;color:var(--mute);margin-top:4px}
+nav{display:flex;gap:2px;flex-wrap:wrap}
+nav a{color:inherit;text-decoration:none;padding:10px 12px;font:500 15px Oswald,sans-serif;text-transform:uppercase;letter-spacing:.05em;border-bottom:2px solid transparent}
+nav a:hover,nav a.on{border-color:var(--cu)}
 </style>
-<div class="demo">Bu bir tanıtım (demo) sürümüdür. Usta adları, hizmetler ve fiyatlar örnektir; gerçek randevu alınmaz.</div>
 <header><div class="wrap">
-  <a class="logo" href="#site">Emre Deveci<small>Hair Designer · Nevşehir</small></a>
-  <nav id="nav"><a href="#site">Salon</a><a href="#randevu">Randevu Al</a><a href="#panel">Yönetim Paneli</a></nav>
+  <a class="logo" href="#site">Emre Deveci<small>HAIR DESIGNER · NEVŞEHİR</small></a>
+  <nav id="nav"><a href="#site">Salon</a><a href="#randevu">Randevu</a><a href="#panel">Panel</a></nav>
 </div></header>
 
 <main id="v-site">
 <style>
-.hero{background:var(--bord);color:var(--bordInk)}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:center}
-.hero h1{font-size:clamp(40px,6vw,64px)}
-.hero p{max-width:34em;opacity:.9;font-size:17px}
-.stars{display:flex;align-items:center;gap:10px;margin:18px 0 24px;font-weight:700}
-.stars b{font-family:"DM Serif Display",serif;font-size:40px;font-weight:400;line-height:1}
-.hero .cta{display:flex;gap:10px;flex-wrap:wrap}
-.scene{width:100%;aspect-ratio:6/5;display:block}
-@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.scene{order:-1;max-height:340px}}
+.hero{position:relative;min-height:min(88vh,760px);display:flex;align-items:flex-end;background:#1a1a1a url("https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=1800&q=70&auto=format&fit=crop") center/cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.15) 0%,rgba(0,0,0,.55) 55%,rgba(15,15,15,1) 100%)}
+.hero .wrap{position:relative;z-index:1;width:100%;padding:0 max(5vw,16px) clamp(40px,6vw,80px)}
+.hero h1{font-size:clamp(56px,11vw,140px);line-height:.9;margin-bottom:20px}
+.hero p{max-width:30em;font-size:18px;color:#ddd;margin:0 0 26px}
+.rate{display:inline-flex;align-items:center;gap:12px;margin-bottom:22px;font-weight:500}
+.rate b{font:700 30px Oswald,sans-serif;color:#fff}.rate span{color:#f5c542;letter-spacing:2px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
 </style>
-<section class="hero band"><div class="wrap">
-  <div>
-    <h1>Nevşehir'in 5 yıldızlı erkek kuaförü</h1>
-    <p>Saç kesimi, sakal tasarımı ve bakım. Ustanızı ve saatinizi seçin, randevunuzu telefon açmadan alın.</p>
-    <div class="stars"><b>5.0</b><span>★★★★★<br><span style="font-weight:600;opacity:.8">Google'da 283 değerlendirme</span></span></div>
-    <div class="cta"><a class="btn" href="#randevu">Randevu al</a><a class="btn ghost" href="https://wa.me/905444784950">WhatsApp'tan yaz</a></div>
-  </div>
-  <svg class="scene" viewBox="0 0 600 500" role="img" aria-label="Ayna önünde berber koltuğu">
-    <defs>
-      <radialGradient id="lamp" cx=".5" cy="0" r=".9"><stop offset="0" stop-color="#ffcf9a" stop-opacity=".55"/><stop offset="1" stop-color="#ffcf9a" stop-opacity="0"/></radialGradient>
-      <linearGradient id="mir" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7a3a3f"/><stop offset=".55" stop-color="#4a161b"/><stop offset="1" stop-color="#2c0c10"/></linearGradient>
-      <linearGradient id="leather" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9824f"/><stop offset="1" stop-color="#8f3f1d"/></linearGradient>
-      <linearGradient id="metal" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8d8a86"/><stop offset=".5" stop-color="#e9e4dc"/><stop offset="1" stop-color="#7d7974"/></linearGradient>
-    </defs>
-    <rect width="600" height="500" fill="#4a151b"/>
-    <rect y="380" width="600" height="120" fill="#3a1015"/>
-    <g opacity=".18" stroke="#f6ece2">
-      <path d="M0 410H600M0 450H600M0 490H600"/>
-    </g>
-    <ellipse cx="300" cy="40" rx="300" ry="260" fill="url(#lamp)"/>
-    <rect x="160" y="40" width="280" height="300" rx="140" fill="#c9a27a"/>
-    <rect x="172" y="52" width="256" height="276" rx="128" fill="url(#mir)"/>
-    <path d="M210 90 L250 60 M215 130 L300 62" stroke="#fff" stroke-opacity=".18" stroke-width="10" stroke-linecap="round"/>
-    <rect x="120" y="335" width="360" height="16" rx="6" fill="#c9a27a"/>
-    <g fill="#f6ece2" opacity=".9"><rect x="150" y="305" width="16" height="30" rx="4"/><rect x="172" y="295" width="12" height="40" rx="4" fill="#e08a58"/><rect x="420" y="312" width="22" height="23" rx="5"/></g>
-    <ellipse cx="300" cy="470" rx="150" ry="18" fill="#000" opacity=".3"/>
-    <rect x="292" y="400" width="16" height="64" fill="url(#metal)"/>
-    <ellipse cx="300" cy="464" rx="78" ry="12" fill="url(#metal)"/>
-    <rect x="200" y="370" width="200" height="40" rx="14" fill="url(#leather)"/>
-    <rect x="222" y="220" width="156" height="160" rx="30" fill="url(#leather)"/>
-    <rect x="236" y="232" width="128" height="134" rx="22" fill="#000" opacity=".12"/>
-    <rect x="270" y="180" width="60" height="42" rx="16" fill="#b8643a"/>
-    <rect x="180" y="318" width="52" height="18" rx="9" fill="#a24c25"/><rect x="368" y="318" width="52" height="18" rx="9" fill="#a24c25"/>
-    <rect x="196" y="334" width="10" height="44" fill="url(#metal)"/><rect x="394" y="334" width="10" height="44" fill="url(#metal)"/>
-    <path d="M240 228 Q300 214 360 228" stroke="#fff" stroke-opacity=".25" stroke-width="4" fill="none" stroke-linecap="round"/>
-  </svg>
+<section class="hero"><div class="wrap">
+  <div class="rate"><b>5.0</b><span>★★★★★</span>283 Google yorumu</div>
+  <h1>Emre<br>Deveci</h1>
+  <p>Esentepe'de saç, sakal ve bakım. Ustanı seç, saatini ayarla, sıra bekleme.</p>
+  <div class="cta"><a class="btn" href="#randevu">Randevu al</a><a class="btn ghost" href="https://wa.me/905444784950">WhatsApp</a></div>
 </div></section>
 
 <style>
-.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0 48px;margin-top:20px}
-.svc div{display:flex;align-items:baseline;gap:10px;padding:14px 0;border-bottom:1px solid var(--line)}
-.svc span.n{font-weight:700}.svc .dur{font-size:13px;color:var(--mute)}
-.svc .dots{flex:1;border-bottom:2px dotted var(--line);transform:translateY(-4px)}
-.svc .p{font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:0 64px;margin-top:28px}
+.svc div{display:flex;align-items:baseline;gap:12px;padding:16px 0;border-bottom:1px solid var(--line)}
+.svc span.n{font:500 19px Oswald,sans-serif;text-transform:uppercase;letter-spacing:.02em}.svc .dur{font:400 13px Inter,sans-serif;color:var(--mute);text-transform:none}
+.svc .dots{flex:1;border-bottom:1px dashed #444;transform:translateY(-5px)}
+.svc .p{font:700 20px Oswald,sans-serif;white-space:nowrap;color:#fff}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
 </style>
 <section class="band" id="hizmetler"><div class="wrap">
-  <h2>Hizmetler ve fiyatlar</h2>
-  <p class="small">Örnek fiyat listesi. Salonun gerçek fiyatları buraya gelecek.</p>
+  <div class="head"><h2>Fiyat listesi</h2><a class="btn" href="#randevu">Randevu al</a></div>
   <div class="svc" id="svcList"></div>
 </div></section>
 
 <style>
-.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px;margin-top:20px}
-.mem{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;gap:14px;align-items:center}
-.av{flex:none;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font:22px "DM Serif Display",serif;color:#fff}
-.mem b{display:block}.mem span{font-size:14px;color:var(--mute)}
+.gal{display:grid;grid-template-columns:2fr 1fr 1fr;grid-auto-rows:clamp(160px,22vw,280px);gap:8px}
+.gal div{background:#222 center/cover}
+.gal div:first-child{grid-row:span 2}
+@media(max-width:700px){.gal{grid-template-columns:1fr 1fr}.gal div:first-child{grid-column:span 2;grid-row:auto}}
+</style>
+<section class="band" style="padding-top:0"><div class="wrap">
+  <div class="gal">
+    <div style="background-image:url('https://images.unsplash.com/photo-1647140655214-e4a2d914971f?w=1200&q=70&auto=format&fit=crop')"></div>
+    <div style="background-image:url('https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=700&q=70&auto=format&fit=crop')"></div>
+    <div style="background-image:url('https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=700&q=70&auto=format&fit=crop')"></div>
+    <div style="background-image:url('https://images.unsplash.com/photo-1605497788044-5a32c7078486?w=700&q=70&auto=format&fit=crop')"></div>
+    <div style="background-image:url('https://images.unsplash.com/photo-1773904215697-e6c21fc27ac2?w=700&q=70&auto=format&fit=crop')"></div>
+  </div>
+</div></section>
+
+<style>
+.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:2px;margin-top:28px;background:var(--line);border:1px solid var(--line)}
+.mem{background:var(--bg);padding:28px 24px;display:flex;flex-direction:column;gap:14px}
+.av{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font:700 26px Oswald,sans-serif;color:#fff;background:#2a2a2a!important;box-shadow:inset 0 0 0 2px var(--cu)}
+.mem b{display:block;font:500 22px Oswald,sans-serif;text-transform:uppercase}.mem span{font-size:14px;color:var(--mute)}
 </style>
 <section class="band" id="ustalar" style="padding-top:0"><div class="wrap">
-  <h2>Ustalarımız</h2>
-  <p class="small">Örnek isimler; gerçek usta adları ve fotoğrafları eklenecek.</p>
+  <h2>Ekip</h2>
   <div class="team" id="teamList"></div>
 </div></section>
 
 <style>
-.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px}
-.box{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px}
-.hours div{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line)}
-.hours div:last-child{border:0}
-.app{background:var(--bord);color:var(--bordInk);border:0}
-.app ol{padding-left:20px;margin:8px 0 0}
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:40px;border-top:1px solid var(--line);padding-top:40px}
+.info h3{font-size:24px;color:var(--cu)}
+.info p{margin:0 0 6px}
+.hours div{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid var(--line)}
+.info a{color:#fff;font-weight:700}
 </style>
-<section class="band" id="iletisim" style="padding-top:0"><div class="wrap two">
-  <div class="box">
-    <h3 style="font-size:28px">Yorumlar</h3>
-    <p><b style="font-size:20px">5.0 ★</b> · Google'da 283 değerlendirme</p>
-    <p class="small">Gerçek sitede, Google'daki müşteri yorumlarınızdan seçtikleriniz burada gösterilecek.</p>
-    <h3 style="font-size:28px;margin-top:20px">İletişim</h3>
-    <p>Esentepe, Nevşehir<br>Telefon: <a href="tel:+905444784950" style="color:var(--cu);font-weight:700">0544 478 49 50</a></p>
-  </div>
-  <div class="box hours">
-    <h3 style="font-size:28px">Çalışma saatleri</h3>
-    <p class="small" style="margin-top:0">Örnek saatler.</p>
-    <div><span>Pazartesi – Cumartesi</span><b>09:00 – 20:00</b></div>
-    <div><span>Pazar</span><b>Kapalı</b></div>
-  </div>
-  <div class="box app">
-    <h3 style="font-size:28px">Uygulama</h3>
-    <p style="margin:0"><b>Android:</b> Uygulamayı linkten indirip kurun (APK, tam sürümde).</p>
-    <p><b>iPhone:</b> Siteyi uygulama gibi ana ekrana ekleyin:</p>
-    <ol><li>Safari'de bu sayfayı açın</li><li>Alttaki paylaş simgesine dokunun</li><li>"Ana Ekrana Ekle"yi seçin</li></ol>
-  </div>
+<section class="band" id="iletisim" style="padding-top:0"><div class="wrap info">
+  <div><h3>Adres</h3><p>Esentepe, Nevşehir</p><p><a href="tel:+905444784950">0544 478 49 50</a></p><p><a href="https://wa.me/905444784950">WhatsApp'tan yaz</a></p></div>
+  <div class="hours"><h3>Saatler</h3><div><span>Pzt – Cmt</span><b>09:00 – 20:00</b></div><div><span>Pazar</span><b>Kapalı</b></div></div>
+  <div><h3>Uygulama</h3><p><b>Android:</b> uygulamayı linkten indir.</p><p><b>iPhone:</b> Safari'de paylaş → "Ana Ekrana Ekle".</p></div>
 </div></section>
-<footer class="band small" style="text-align:center;padding-top:0">© Emre Deveci Hair Designer · Demo: berfinkarakurt.xyz</footer>
+<footer class="band small" style="padding-top:0">Önizleme sürümü: ekip, fiyat ve saatler salonun bilgileriyle güncellenecek, fotoğraflar temsilidir. · Tasarım: berfinkarakurt.xyz</footer>
 </main>
 
 <style>
 .view{display:none}.view.on{display:block}
 .steps{display:grid;gap:22px;max-width:760px;margin:0 auto}
-.step h3{font:800 17px Manrope,sans-serif;margin-bottom:10px}
-.step h3 i{font-style:normal;display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--bord);color:#fff;margin-right:8px;font-size:14px}
+.step h3{font-size:22px;margin-bottom:12px}
+.step h3 i{font-style:normal;color:var(--cu);margin-right:8px}
 .opts{display:flex;flex-wrap:wrap;gap:8px}
-.opt{min-height:44px;padding:8px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:600 15px Manrope,sans-serif;cursor:pointer;text-align:left}
-.opt small{display:block;font-weight:600;color:var(--mute);font-size:13px}
+.opt{min-height:46px;padding:10px 16px;border-radius:2px;border:1px solid #3a3a3a;background:var(--card);color:var(--ink);font:500 15px Inter,sans-serif;cursor:pointer;text-align:left}
+.opt small{display:block;color:var(--mute);font-size:13px}
 .opt.sel{border-color:var(--cu);background:var(--cu);color:#fff}.opt.sel small{color:#fff}
-.opt:disabled{opacity:.35;cursor:not-allowed;text-decoration:line-through}
-.slots .opt{min-width:76px;text-align:center;font-variant-numeric:tabular-nums}
-label{display:block;font-weight:700;margin:10px 0 4px}
-input{width:100%;min-height:46px;font:16px Manrope,sans-serif;padding:10px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
-.sum{background:var(--bord);color:var(--bordInk);border-radius:18px;padding:18px 20px}
+.opt:disabled{opacity:.3;cursor:not-allowed;text-decoration:line-through}
+.slots .opt{min-width:80px;text-align:center;font-variant-numeric:tabular-nums}
+label{display:block;font-weight:500;margin:12px 0 6px}
+input{width:100%;min-height:48px;font:16px Inter,sans-serif;padding:10px 14px;border-radius:2px;border:1px solid #3a3a3a;background:var(--card);color:var(--ink)}
+.sum{background:var(--card);border-left:4px solid var(--cu);padding:18px 20px}
 .err{color:var(--no);font-weight:700;min-height:1.4em}
-.done{text-align:center}
-.done .big{font-size:56px;line-height:1}
+.box{background:var(--card);border:1px solid var(--line);padding:28px}
+.done{text-align:center}.done .big{font-size:56px;line-height:1;color:var(--ok)}
 </style>
 <section class="view band" id="v-randevu"><div class="steps">
-  <div><h2>Randevu al</h2><p class="small" style="margin:0">Talebiniz salona iletilir; onaylandığında size bildirilir.</p></div>
+  <div><h2>Randevu al</h2><p class="small" style="margin:0">Talebin salona düşer, onaylanınca sana haber verilir.</p></div>
   <div id="bookForm">
-    <div class="step"><h3><i>1</i>Usta seçin</h3><div class="opts" id="pUsta"></div></div><br>
-    <div class="step"><h3><i>2</i>Hizmet seçin</h3><div class="opts" id="pSvc"></div></div><br>
-    <div class="step"><h3><i>3</i>Gün seçin</h3><div class="opts" id="pDay"></div></div><br>
-    <div class="step"><h3><i>4</i>Saat seçin</h3><div class="opts slots" id="pTime"><span class="small">Önce usta, hizmet ve gün seçin.</span></div></div><br>
-    <div class="step"><h3><i>5</i>Bilgileriniz</h3>
+    <div class="step"><h3><i>01</i>Usta</h3><div class="opts" id="pUsta"></div></div><br>
+    <div class="step"><h3><i>02</i>Hizmet</h3><div class="opts" id="pSvc"></div></div><br>
+    <div class="step"><h3><i>03</i>Gün</h3><div class="opts" id="pDay"></div></div><br>
+    <div class="step"><h3><i>04</i>Saat</h3><div class="opts slots" id="pTime"><span class="small">Önce usta, hizmet ve gün seç.</span></div></div><br>
+    <div class="step"><h3><i>05</i>Bilgilerin</h3>
       <label for="fName">Ad soyad</label><input id="fName" autocomplete="name">
       <label for="fTel">Telefon</label><input id="fTel" type="tel" inputmode="tel" placeholder="05xx xxx xx xx" autocomplete="tel">
     </div><br>
-    <div class="sum" id="sum">Seçimleriniz burada görünecek.</div>
+    <div class="sum" id="sum">Seçimlerin burada görünecek.</div>
     <p class="err" id="err"></p>
     <button class="btn" id="send" style="width:100%">Randevu talebi gönder</button>
   </div>
@@ -191,32 +155,32 @@ input{width:100%;min-height:46px;font:16px Manrope,sans-serif;padding:10px 14px;
 <style>
 .login{max-width:380px;margin:0 auto}
 .ptop{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:16px}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px;margin-bottom:18px}
-.kpi{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
-.kpi b{display:block;font:34px "DM Serif Display",serif}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:2px;margin-bottom:20px;background:var(--line)}
+.kpi{background:var(--card);padding:16px}
+.kpi b{display:block;font:700 34px Oswald,sans-serif}
 .tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
-.list{display:grid;gap:10px}
-.ap{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--cu);border-radius:14px;padding:14px 16px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center}
-.ap.ok{border-left-color:var(--ok)}.ap.no{border-left-color:var(--no);opacity:.7}
-.ap .t{font:28px "DM Serif Display",serif;white-space:nowrap;text-align:center;line-height:1}
-.ap .t small{display:block;font:600 13px Manrope,sans-serif;color:var(--mute);margin-top:4px}
+.list{display:grid;gap:8px}
+.ap{background:var(--card);border-left:4px solid #e0a53a;padding:14px 16px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center}
+.ap.ok{border-left-color:var(--ok)}.ap.no{border-left-color:var(--no);opacity:.6}
+.ap .t{font:700 28px Oswald,sans-serif;white-space:nowrap;text-align:center;line-height:1}
+.ap .t small{display:block;font:500 13px Inter,sans-serif;color:var(--mute);margin-top:4px}
 .ap .act{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
-.ap .act button{min-height:44px;padding:0 14px;border-radius:12px;border:0;font:700 15px Manrope,sans-serif;cursor:pointer;color:#fff}
+.ap .act button{min-height:44px;padding:0 14px;border-radius:2px;border:0;font:600 15px Inter,sans-serif;cursor:pointer;color:#fff}
 .yes{background:var(--ok)}.nob{background:var(--no)}
-.st{font-size:13px;font-weight:800}
-@media(max-width:600px){.ap{grid-template-columns:auto minmax(0,1fr)}.ap .act{grid-column:1/-1;justify-content:stretch}.ap .act button{flex:1}}
+.st{font-size:13px;font-weight:700;color:var(--mute)}
+@media(max-width:600px){.ap{grid-template-columns:auto minmax(0,1fr)}.ap .act{grid-column:1/-1}.ap .act button{flex:1}}
 </style>
 <section class="view band" id="v-panel"><div class="wrap">
   <div class="login box" id="login">
-    <h2>Yönetim paneli</h2>
-    <p class="small">Demo şifresi: <b>1234</b></p>
+    <h2>Panel</h2>
+    <p class="small">Önizleme şifresi: <b>1234</b></p>
     <label for="pin">Şifre</label><input id="pin" type="password" inputmode="numeric">
     <p class="err" id="pinErr"></p>
     <button class="btn" id="pinBtn" style="width:100%">Giriş</button>
   </div>
   <div id="panel" hidden>
     <div class="ptop"><h2 style="margin:0">Randevular</h2>
-      <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn ghost" id="reset">Demo verisini sıfırla</button><button class="btn ghost" id="out">Çıkış</button></div></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn ghost" id="reset">Sıfırla</button><button class="btn ghost" id="out">Çıkış</button></div></div>
     <div class="kpis" id="kpis"></div>
     <div class="tabs" id="ptabs"></div>
     <div class="tabs" id="pusta"></div>
@@ -238,8 +202,8 @@ const tm=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2
 const tl=n=>n.toLocaleString('tr-TR')+' ₺';
 const days=()=>{const r=[],d=new Date();while(r.length<7){if(d.getDay()!==0)r.push(ds(d));d.setDate(d.getDate()+1)}return r};
 let mem=null;
-function seed(){const D=days(),S=(i,u,s,day,h,n,st)=>({id:'d'+i,u,s,day,t:h*60,n,tel:'05xx xxx xx xx',st,at:Date.now()-i*3600e3});
-  return[S(1,'u1','s3',D[0],11,'Örnek Müşteri 1','bekliyor'),S(2,'u2','s1',D[0],14,'Örnek Müşteri 2','onay'),S(3,'u3','s4',D[1],10,'Örnek Müşteri 3','bekliyor'),S(4,'u1','s1',D[1],16,'Örnek Müşteri 4','onay'),S(5,'u4','s6',D[2],12,'Örnek Müşteri 5','bekliyor')]}
+function seed(){const D=days(),S=(i,u,s,day,h,n,st)=>({id:'d'+i,u,s,day,t:h*60,n,tel:'0532 000 00 00',st,at:Date.now()-i*3600e3});
+  return[S(1,'u1','s3',D[0],11,'Murat K.','bekliyor'),S(2,'u2','s1',D[0],14,'Serkan A.','onay'),S(3,'u3','s4',D[1],10,'Burak T.','bekliyor'),S(4,'u1','s1',D[1],16,'Oğuz Y.','onay'),S(5,'u4','s6',D[2],12,'Kerem D.','bekliyor')]}
 function load(){try{const v=JSON.parse(localStorage.getItem(KEY));if(Array.isArray(v))return v}catch(e){}return mem||(mem=seed())}
 function save(a){mem=a;try{localStorage.setItem(KEY,JSON.stringify(a))}catch(e){}}
 const sv=id=>SVC.find(x=>x.id===id),us=id=>USTA.find(x=>x.id===id);
