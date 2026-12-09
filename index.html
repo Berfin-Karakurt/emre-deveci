@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Emre Deveci Hair Designer</title>
+<meta name="claude:search" content="Bir erkek kuaförü için demo web sitesi ve online randevu sistemi. Müşteri usta, hizmet, gün ve saat seçerek randevu talebi bırakır; salon sahibi yönetim panelinden talepleri onaylar veya reddeder. Bordo ve krem tonlarında, berber koltuğu çizimli bir salon sitesi.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: kendinden emin, sıcak bir erkek kuaförü; kısa ve net.
+   IDEA: salonun kartvizit + randevu defteri; panel bir ajanda sayfası gibi.
+   PICTURE: aynanın önünde berber koltuğu, bakır lamba ışığı.
+   COLOUR/TYPE: bordo zemin bantları, krem kağıt, bakır vurgu; DM Serif Display + Manrope.
+   LAYOUT: tek sayfa site; #randevu ve #panel aynı sayfada sekme olarak. */
+:root{color-scheme:light dark;--bg:light-dark(#f6f0e7,#16100f);--card:light-dark(#fffaf3,#211817);--ink:light-dark(#1f1614,#f3e9de);--mute:light-dark(#6d5d56,#b9a89d);--line:light-dark(#e3d6c6,#3a2c29);--bord:light-dark(#5b1d24,#3d1418);--bordInk:#f6ece2;--cu:light-dark(#b45a2c,#e08a58);--ok:light-dark(#2f6b3f,#7fc792);--no:light-dark(#a3302a,#ef8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1.05;margin:0 0 .4em;text-wrap:balance}
+h2{font-size:clamp(30px,4vw,44px)}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;border:0;font:700 16px Manrope,sans-serif;cursor:pointer;text-decoration:none;background:var(--cu);color:#fff}
+.btn.ghost{background:transparent;color:inherit;border:1.5px solid currentColor}.btn:focus-visible,button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--cu);outline-offset:2px}
+.small{font-size:13px;color:var(--mute)}.tag{display:inline-block;font-size:13px;padding:2px 10px;border-radius:999px;background:var(--line)}
+html{scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.demo{background:var(--cu);color:#fff;text-align:center;font-size:13px;padding:6px 12px}
+header{position:sticky;top:0;z-index:5;background:var(--bord);color:var(--bordInk)}
+header .wrap{display:flex;align-items:center;gap:16px;padding:10px max(5vw,16px);flex-wrap:wrap}
+.logo{font-family:"DM Serif Display",serif;font-size:22px;color:inherit;text-decoration:none;margin-right:auto;line-height:1.1}
+.logo small{display:block;font:600 13px Manrope,sans-serif;opacity:.75}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{color:inherit;text-decoration:none;padding:8px 12px;border-radius:999px;font-weight:600;font-size:15px}
+nav a:hover,nav a.on{background:rgba(255,255,255,.14)}
+</style>
+<div class="demo">Bu bir tanıtım (demo) sürümüdür. Usta adları, hizmetler ve fiyatlar örnektir; gerçek randevu alınmaz.</div>
+<header><div class="wrap">
+  <a class="logo" href="#site">Emre Deveci<small>Hair Designer · Nevşehir</small></a>
+  <nav id="nav"><a href="#site">Salon</a><a href="#randevu">Randevu Al</a><a href="#panel">Yönetim Paneli</a></nav>
+</div></header>
+
+<main id="v-site">
+<style>
+.hero{background:var(--bord);color:var(--bordInk)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(40px,6vw,64px)}
+.hero p{max-width:34em;opacity:.9;font-size:17px}
+.stars{display:flex;align-items:center;gap:10px;margin:18px 0 24px;font-weight:700}
+.stars b{font-family:"DM Serif Display",serif;font-size:40px;font-weight:400;line-height:1}
+.hero .cta{display:flex;gap:10px;flex-wrap:wrap}
+.scene{width:100%;aspect-ratio:6/5;display:block}
+@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.scene{order:-1;max-height:340px}}
+</style>
+<section class="hero band"><div class="wrap">
+  <div>
+    <h1>Nevşehir'in 5 yıldızlı erkek kuaförü</h1>
+    <p>Saç kesimi, sakal tasarımı ve bakım. Ustanızı ve saatinizi seçin, randevunuzu telefon açmadan alın.</p>
+    <div class="stars"><b>5.0</b><span>★★★★★<br><span style="font-weight:600;opacity:.8">Google'da 283 değerlendirme</span></span></div>
+    <div class="cta"><a class="btn" href="#randevu">Randevu al</a><a class="btn ghost" href="https://wa.me/905444784950">WhatsApp'tan yaz</a></div>
+  </div>
+  <svg class="scene" viewBox="0 0 600 500" role="img" aria-label="Ayna önünde berber koltuğu">
+    <defs>
+      <radialGradient id="lamp" cx=".5" cy="0" r=".9"><stop offset="0" stop-color="#ffcf9a" stop-opacity=".55"/><stop offset="1" stop-color="#ffcf9a" stop-opacity="0"/></radialGradient>
+      <linearGradient id="mir" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7a3a3f"/><stop offset=".55" stop-color="#4a161b"/><stop offset="1" stop-color="#2c0c10"/></linearGradient>
+      <linearGradient id="leather" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9824f"/><stop offset="1" stop-color="#8f3f1d"/></linearGradient>
+      <linearGradient id="metal" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8d8a86"/><stop offset=".5" stop-color="#e9e4dc"/><stop offset="1" stop-color="#7d7974"/></linearGradient>
+    </defs>
+    <rect width="600" height="500" fill="#4a151b"/>
+    <rect y="380" width="600" height="120" fill="#3a1015"/>
+    <g opacity=".18" stroke="#f6ece2">
+      <path d="M0 410H600M0 450H600M0 490H600"/>
+    </g>
+    <ellipse cx="300" cy="40" rx="300" ry="260" fill="url(#lamp)"/>
+    <rect x="160" y="40" width="280" height="300" rx="140" fill="#c9a27a"/>
+    <rect x="172" y="52" width="256" height="276" rx="128" fill="url(#mir)"/>
+    <path d="M210 90 L250 60 M215 130 L300 62" stroke="#fff" stroke-opacity=".18" stroke-width="10" stroke-linecap="round"/>
+    <rect x="120" y="335" width="360" height="16" rx="6" fill="#c9a27a"/>
+    <g fill="#f6ece2" opacity=".9"><rect x="150" y="305" width="16" height="30" rx="4"/><rect x="172" y="295" width="12" height="40" rx="4" fill="#e08a58"/><rect x="420" y="312" width="22" height="23" rx="5"/></g>
+    <ellipse cx="300" cy="470" rx="150" ry="18" fill="#000" opacity=".3"/>
+    <rect x="292" y="400" width="16" height="64" fill="url(#metal)"/>
+    <ellipse cx="300" cy="464" rx="78" ry="12" fill="url(#metal)"/>
+    <rect x="200" y="370" width="200" height="40" rx="14" fill="url(#leather)"/>
+    <rect x="222" y="220" width="156" height="160" rx="30" fill="url(#leather)"/>
+    <rect x="236" y="232" width="128" height="134" rx="22" fill="#000" opacity=".12"/>
+    <rect x="270" y="180" width="60" height="42" rx="16" fill="#b8643a"/>
+    <rect x="180" y="318" width="52" height="18" rx="9" fill="#a24c25"/><rect x="368" y="318" width="52" height="18" rx="9" fill="#a24c25"/>
+    <rect x="196" y="334" width="10" height="44" fill="url(#metal)"/><rect x="394" y="334" width="10" height="44" fill="url(#metal)"/>
+    <path d="M240 228 Q300 214 360 228" stroke="#fff" stroke-opacity=".25" stroke-width="4" fill="none" stroke-linecap="round"/>
+  </svg>
+</div></section>
+
+<style>
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0 48px;margin-top:20px}
+.svc div{display:flex;align-items:baseline;gap:10px;padding:14px 0;border-bottom:1px solid var(--line)}
+.svc span.n{font-weight:700}.svc .dur{font-size:13px;color:var(--mute)}
+.svc .dots{flex:1;border-bottom:2px dotted var(--line);transform:translateY(-4px)}
+.svc .p{font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
+</style>
+<section class="band" id="hizmetler"><div class="wrap">
+  <h2>Hizmetler ve fiyatlar</h2>
+  <p class="small">Örnek fiyat listesi. Salonun gerçek fiyatları buraya gelecek.</p>
+  <div class="svc" id="svcList"></div>
+</div></section>
+
+<style>
+.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px;margin-top:20px}
+.mem{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;gap:14px;align-items:center}
+.av{flex:none;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font:22px "DM Serif Display",serif;color:#fff}
+.mem b{display:block}.mem span{font-size:14px;color:var(--mute)}
+</style>
+<section class="band" id="ustalar" style="padding-top:0"><div class="wrap">
+  <h2>Ustalarımız</h2>
+  <p class="small">Örnek isimler; gerçek usta adları ve fotoğrafları eklenecek.</p>
+  <div class="team" id="teamList"></div>
+</div></section>
+
+<style>
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px}
+.hours div{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line)}
+.hours div:last-child{border:0}
+.app{background:var(--bord);color:var(--bordInk);border:0}
+.app ol{padding-left:20px;margin:8px 0 0}
+</style>
+<section class="band" id="iletisim" style="padding-top:0"><div class="wrap two">
+  <div class="box">
+    <h3 style="font-size:28px">Yorumlar</h3>
+    <p><b style="font-size:20px">5.0 ★</b> · Google'da 283 değerlendirme</p>
+    <p class="small">Gerçek sitede, Google'daki müşteri yorumlarınızdan seçtikleriniz burada gösterilecek.</p>
+    <h3 style="font-size:28px;margin-top:20px">İletişim</h3>
+    <p>Esentepe, Nevşehir<br>Telefon: <a href="tel:+905444784950" style="color:var(--cu);font-weight:700">0544 478 49 50</a></p>
+  </div>
+  <div class="box hours">
+    <h3 style="font-size:28px">Çalışma saatleri</h3>
+    <p class="small" style="margin-top:0">Örnek saatler.</p>
+    <div><span>Pazartesi – Cumartesi</span><b>09:00 – 20:00</b></div>
+    <div><span>Pazar</span><b>Kapalı</b></div>
+  </div>
+  <div class="box app">
+    <h3 style="font-size:28px">Uygulama</h3>
+    <p style="margin:0"><b>Android:</b> Uygulamayı linkten indirip kurun (APK, tam sürümde).</p>
+    <p><b>iPhone:</b> Siteyi uygulama gibi ana ekrana ekleyin:</p>
+    <ol><li>Safari'de bu sayfayı açın</li><li>Alttaki paylaş simgesine dokunun</li><li>"Ana Ekrana Ekle"yi seçin</li></ol>
+  </div>
+</div></section>
+<footer class="band small" style="text-align:center;padding-top:0">© Emre Deveci Hair Designer · Demo: berfinkarakurt.xyz</footer>
+</main>
+
+<style>
+.view{display:none}.view.on{display:block}
+.steps{display:grid;gap:22px;max-width:760px;margin:0 auto}
+.step h3{font:800 17px Manrope,sans-serif;margin-bottom:10px}
+.step h3 i{font-style:normal;display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--bord);color:#fff;margin-right:8px;font-size:14px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{min-height:44px;padding:8px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:600 15px Manrope,sans-serif;cursor:pointer;text-align:left}
+.opt small{display:block;font-weight:600;color:var(--mute);font-size:13px}
+.opt.sel{border-color:var(--cu);background:var(--cu);color:#fff}.opt.sel small{color:#fff}
+.opt:disabled{opacity:.35;cursor:not-allowed;text-decoration:line-through}
+.slots .opt{min-width:76px;text-align:center;font-variant-numeric:tabular-nums}
+label{display:block;font-weight:700;margin:10px 0 4px}
+input{width:100%;min-height:46px;font:16px Manrope,sans-serif;padding:10px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+.sum{background:var(--bord);color:var(--bordInk);border-radius:18px;padding:18px 20px}
+.err{color:var(--no);font-weight:700;min-height:1.4em}
+.done{text-align:center}
+.done .big{font-size:56px;line-height:1}
+</style>
+<section class="view band" id="v-randevu"><div class="steps">
+  <div><h2>Randevu al</h2><p class="small" style="margin:0">Talebiniz salona iletilir; onaylandığında size bildirilir.</p></div>
+  <div id="bookForm">
+    <div class="step"><h3><i>1</i>Usta seçin</h3><div class="opts" id="pUsta"></div></div><br>
+    <div class="step"><h3><i>2</i>Hizmet seçin</h3><div class="opts" id="pSvc"></div></div><br>
+    <div class="step"><h3><i>3</i>Gün seçin</h3><div class="opts" id="pDay"></div></div><br>
+    <div class="step"><h3><i>4</i>Saat seçin</h3><div class="opts slots" id="pTime"><span class="small">Önce usta, hizmet ve gün seçin.</span></div></div><br>
+    <div class="step"><h3><i>5</i>Bilgileriniz</h3>
+      <label for="fName">Ad soyad</label><input id="fName" autocomplete="name">
+      <label for="fTel">Telefon</label><input id="fTel" type="tel" inputmode="tel" placeholder="05xx xxx xx xx" autocomplete="tel">
+    </div><br>
+    <div class="sum" id="sum">Seçimleriniz burada görünecek.</div>
+    <p class="err" id="err"></p>
+    <button class="btn" id="send" style="width:100%">Randevu talebi gönder</button>
+  </div>
+  <div class="done box" id="done" hidden></div>
+</div></section>
+
+<style>
+.login{max-width:380px;margin:0 auto}
+.ptop{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:16px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px;margin-bottom:18px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.kpi b{display:block;font:34px "DM Serif Display",serif}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.list{display:grid;gap:10px}
+.ap{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--cu);border-radius:14px;padding:14px 16px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center}
+.ap.ok{border-left-color:var(--ok)}.ap.no{border-left-color:var(--no);opacity:.7}
+.ap .t{font:28px "DM Serif Display",serif;white-space:nowrap;text-align:center;line-height:1}
+.ap .t small{display:block;font:600 13px Manrope,sans-serif;color:var(--mute);margin-top:4px}
+.ap .act{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.ap .act button{min-height:44px;padding:0 14px;border-radius:12px;border:0;font:700 15px Manrope,sans-serif;cursor:pointer;color:#fff}
+.yes{background:var(--ok)}.nob{background:var(--no)}
+.st{font-size:13px;font-weight:800}
+@media(max-width:600px){.ap{grid-template-columns:auto minmax(0,1fr)}.ap .act{grid-column:1/-1;justify-content:stretch}.ap .act button{flex:1}}
+</style>
+<section class="view band" id="v-panel"><div class="wrap">
+  <div class="login box" id="login">
+    <h2>Yönetim paneli</h2>
+    <p class="small">Demo şifresi: <b>1234</b></p>
+    <label for="pin">Şifre</label><input id="pin" type="password" inputmode="numeric">
+    <p class="err" id="pinErr"></p>
+    <button class="btn" id="pinBtn" style="width:100%">Giriş</button>
+  </div>
+  <div id="panel" hidden>
+    <div class="ptop"><h2 style="margin:0">Randevular</h2>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn ghost" id="reset">Demo verisini sıfırla</button><button class="btn ghost" id="out">Çıkış</button></div></div>
+    <div class="kpis" id="kpis"></div>
+    <div class="tabs" id="ptabs"></div>
+    <div class="tabs" id="pusta"></div>
+    <div class="list" id="plist"></div>
+  </div>
+</div></section>
+
+<script>
+{
+const USTA=[{id:'u1',n:'Emre Deveci',r:'Kurucu · Saç tasarım',c:'#5b1d24'},{id:'u2',n:'Ahmet Yıldız',r:'Saç ve sakal',c:'#b45a2c'},{id:'u3',n:'Mert Kaya',r:'Fade ve modern kesim',c:'#2f4b5a'},{id:'u4',n:'Can Demir',r:'Bakım ve çocuk tıraşı',c:'#5a4a2f'}];
+const SVC=[{id:'s1',n:'Saç kesimi',d:30,p:350},{id:'s2',n:'Sakal tıraşı',d:30,p:200},{id:'s3',n:'Saç + sakal',d:60,p:500},{id:'s4',n:'Fade kesim',d:30,p:400},{id:'s5',n:'Yıkama + fön',d:30,p:150},{id:'s6',n:'Çocuk tıraşı',d:30,p:250},{id:'s7',n:'Saç boyama',d:60,p:900},{id:'s8',n:'Cilt bakımı',d:60,p:600},{id:'s9',n:'Damat tıraşı',d:90,p:2500}];
+const OPEN=9,CLOSE=20,KEY='edhd_demo_v1',DN=['Paz','Pzt','Sal','Çar','Per','Cum','Cmt'],MN=['Oca','Şub','Mar','Nis','May','Haz','Tem','Ağu','Eyl','Eki','Kas','Ara'];
+const $=s=>document.getElementById(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ds=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const pd=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+const nice=s=>{const d=pd(s);return d.getDate()+' '+MN[d.getMonth()]+' '+DN[d.getDay()]};
+const tm=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+const tl=n=>n.toLocaleString('tr-TR')+' ₺';
+const days=()=>{const r=[],d=new Date();while(r.length<7){if(d.getDay()!==0)r.push(ds(d));d.setDate(d.getDate()+1)}return r};
+let mem=null;
+function seed(){const D=days(),S=(i,u,s,day,h,n,st)=>({id:'d'+i,u,s,day,t:h*60,n,tel:'05xx xxx xx xx',st,at:Date.now()-i*3600e3});
+  return[S(1,'u1','s3',D[0],11,'Örnek Müşteri 1','bekliyor'),S(2,'u2','s1',D[0],14,'Örnek Müşteri 2','onay'),S(3,'u3','s4',D[1],10,'Örnek Müşteri 3','bekliyor'),S(4,'u1','s1',D[1],16,'Örnek Müşteri 4','onay'),S(5,'u4','s6',D[2],12,'Örnek Müşteri 5','bekliyor')]}
+function load(){try{const v=JSON.parse(localStorage.getItem(KEY));if(Array.isArray(v))return v}catch(e){}return mem||(mem=seed())}
+function save(a){mem=a;try{localStorage.setItem(KEY,JSON.stringify(a))}catch(e){}}
+const sv=id=>SVC.find(x=>x.id===id),us=id=>USTA.find(x=>x.id===id);
+
+$('svcList').innerHTML=SVC.map(s=>`<div><span class="n">${s.n} <span class="dur">${s.d} dk</span></span><span class="dots"></span><span class="p">${tl(s.p)}</span></div>`).join('');
+$('teamList').innerHTML=USTA.map(u=>`<div class="mem"><div class="av" style="background:${u.c}">${u.n[0]}</div><div><b>${u.n}</b><span>${u.r}</span></div></div>`).join('');
+
+const sel={u:null,s:null,day:null,t:null};
+function busy(u,day,start,dur,list){return list.some(a=>a.u===u&&a.day===day&&a.st!=='red'&&start<a.t+sv(a.s).d&&a.t<start+dur)}
+function renderBook(){
+  $('pUsta').innerHTML=USTA.map(u=>`<button class="opt${sel.u===u.id?' sel':''}" data-k="u" data-v="${u.id}">${u.n}<small>${u.r}</small></button>`).join('');
+  $('pSvc').innerHTML=SVC.map(s=>`<button class="opt${sel.s===s.id?' sel':''}" data-k="s" data-v="${s.id}">${s.n}<small>${s.d} dk · ${tl(s.p)}</small></button>`).join('');
+  $('pDay').innerHTML=days().map(d=>`<button class="opt${sel.day===d?' sel':''}" data-k="day" data-v="${d}">${nice(d)}</button>`).join('');
+  if(sel.u&&sel.s&&sel.day){const dur=sv(sel.s).d,list=load(),now=new Date(),today=ds(now),nm=now.getHours()*60+now.getMinutes();let h='';
+    for(let m=OPEN*60;m+dur<=CLOSE*60;m+=30){const off=busy(sel.u,sel.day,m,dur,list)||(sel.day===today&&m<=nm);if(off&&sel.t===m)sel.t=null;h+=`<button class="opt${sel.t===m?' sel':''}" data-k="t" data-v="${m}"${off?' disabled':''}>${tm(m)}</button>`}
+    $('pTime').innerHTML=h}
+  else $('pTime').innerHTML='<span class="small">Önce usta, hizmet ve gün seçin.</span>';
+  const s=sel.s&&sv(sel.s);
+  $('sum').innerHTML=sel.u||sel.s?`<b>${sel.u?esc(us(sel.u).n):'Usta seçilmedi'}</b> · ${s?s.n+' ('+s.d+' dk)':'Hizmet seçilmedi'}<br>${sel.day?nice(sel.day):'Gün seçilmedi'}${sel.t!=null?' · saat '+tm(sel.t):''}${s?'<br>Tutar: <b>'+tl(s.p)+'</b>':''}`:'Seçimleriniz burada görünecek.';
+}
+$('bookForm').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b||b.disabled)return;const k=b.dataset.k;sel[k]=k==='t'?Number(b.dataset.v):b.dataset.v;$('err').textContent='';renderBook()});
+$('send').addEventListener('click',()=>{
+  const n=$('fName').value.trim(),tel=$('fTel').value.trim();
+  if(!sel.u||!sel.s||!sel.day||sel.t==null){$('err').textContent='Lütfen usta, hizmet, gün ve saati seçin.';return}
+  if(n.length<2){$('err').textContent='Adınızı yazın.';return}
+  if(tel.replace(/\D/g,'').length<10){$('err').textContent='Geçerli bir telefon numarası yazın.';return}
+  const list=load();if(busy(sel.u,sel.day,sel.t,sv(sel.s).d,list)){$('err').textContent='Bu saat az önce doldu, başka bir saat seçin.';renderBook();return}
+  const a={id:'r'+Date.now(),u:sel.u,s:sel.s,day:sel.day,t:sel.t,n,tel,st:'bekliyor',at:Date.now()};save([...list,a]);
+  $('bookForm').hidden=true;$('done').hidden=false;
+  $('done').innerHTML=`<div class="big">✓</div><h2>Talebiniz alındı</h2><p>${esc(us(a.u).n)} · ${sv(a.s).n}<br><b>${nice(a.day)} · ${tm(a.t)}</b></p><p class="small">Salon onayladığında size SMS/WhatsApp ile bildirim gelir (tam sürümde). Demoda talebi <b>Yönetim Paneli</b>nden onaylayabilirsiniz.</p><div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><a class="btn" href="#panel">Paneli aç</a><button class="btn ghost" id="again">Yeni randevu</button></div>`;
+  $('again').onclick=()=>{sel.t=null;$('fName').value='';$('fTel').value='';$('done').hidden=true;$('bookForm').hidden=false;renderBook()};
+});
+
+let auth=false,ptab='bekliyor',pu='all';
+function renderPanel(){
+  $('login').hidden=auth;$('panel').hidden=!auth;if(!auth)return;
+  const list=load(),today=ds(new Date());
+  const cnt={bekliyor:list.filter(a=>a.st==='bekliyor').length,bugun:list.filter(a=>a.day===today&&a.st==='onay').length,onay:list.filter(a=>a.st==='onay').length,ciro:list.filter(a=>a.day===today&&a.st==='onay').reduce((t,a)=>t+sv(a.s).p,0)};
+  $('kpis').innerHTML=`<div class="kpi"><span class="small">Onay bekleyen</span><b>${cnt.bekliyor}</b></div><div class="kpi"><span class="small">Bugün onaylı</span><b>${cnt.bugun}</b></div><div class="kpi"><span class="small">Tüm onaylı</span><b>${cnt.onay}</b></div><div class="kpi"><span class="small">Bugünkü tahmini ciro</span><b>${tl(cnt.ciro)}</b></div>`;
+  const T=[['bekliyor','Onay bekleyen'],['onay','Onaylı'],['red','Reddedilen'],['hepsi','Hepsi']];
+  $('ptabs').innerHTML=T.map(([k,l])=>`<button class="opt${ptab===k?' sel':''}" data-tab="${k}">${l}</button>`).join('');
+  $('pusta').innerHTML=[['all','Tüm ustalar'],...USTA.map(u=>[u.id,u.n])].map(([k,l])=>`<button class="opt${pu===k?' sel':''}" data-pu="${k}">${l}</button>`).join('');
+  const rows=list.filter(a=>(ptab==='hepsi'||a.st===ptab)&&(pu==='all'||a.u===pu)).sort((a,b)=>a.day.localeCompare(b.day)||a.t-b.t);
+  const lab={bekliyor:'Onay bekliyor',onay:'Onaylandı',red:'Reddedildi'};
+  $('plist').innerHTML=rows.length?rows.map(a=>`<div class="ap ${a.st==='onay'?'ok':a.st==='red'?'no':''}"><div class="t">${tm(a.t)}<small>${nice(a.day)}</small></div><div><b>${esc(a.n)}</b> · ${esc(a.tel)}<br>${sv(a.s).n} · ${us(a.u).n} · ${tl(sv(a.s).p)}<br><span class="st">${lab[a.st]}</span></div><div class="act">${a.st==='bekliyor'?`<button class="yes" data-ok="${esc(a.id)}">Onayla</button><button class="nob" data-no="${esc(a.id)}">Reddet</button>`:a.st==='onay'?`<button class="nob" data-no="${esc(a.id)}">İptal et</button>`:`<button class="yes" data-ok="${esc(a.id)}">Geri al</button>`}</div></div>`).join(''):'<p class="small">Bu listede randevu yok.</p>';
+}
+$('pinBtn').onclick=()=>{if($('pin').value==='1234'){auth=true;$('pinErr').textContent='';renderPanel()}else $('pinErr').textContent='Şifre hatalı.'};
+$('pin').addEventListener('keydown',e=>{if(e.key==='Enter')$('pinBtn').click()});
+$('out').onclick=()=>{auth=false;$('pin').value='';renderPanel()};
+$('reset').onclick=()=>{mem=null;try{localStorage.removeItem(KEY)}catch(e){}save(seed());renderPanel();renderBook()};
+$('panel').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.tab){ptab=b.dataset.tab;renderPanel()}
+  else if(b.dataset.pu){pu=b.dataset.pu;renderPanel()}
+  else if(b.dataset.ok||b.dataset.no){const id=b.dataset.ok||b.dataset.no,st=b.dataset.ok?'onay':'red';const list=load().map(a=>a.id===id?{...a,st}:a);
+    const a=list.find(x=>x.id===id);if(st==='onay'&&busy(a.u,a.day,a.t,sv(a.s).d,list.filter(x=>x.id!==id&&x.st==='onay'))){alertBox('Bu saatte aynı ustanın onaylı başka randevusu var.');return}
+    save(list);renderPanel();renderBook()}});
+function alertBox(m){const p=document.createElement('p');p.className='err';p.textContent=m;$('plist').prepend(p);setTimeout(()=>p.remove(),3000)}
+
+function route(){const h=(location.hash||'#site').slice(1);const v=['randevu','panel'].includes(h)?h:'site';
+  $('v-site').style.display=v==='site'?'':'none';$('v-randevu').classList.toggle('on',v==='randevu');$('v-panel').classList.toggle('on',v==='panel');
+  document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+v));
+  if(v!=='site')window.scrollTo(0,0);if(v==='randevu')renderBook();if(v==='panel')renderPanel()}
+window.addEventListener('hashchange',route);
+if(!load().length)save(seed());
+route();
+}
+</script>
+</body>
+</html>
